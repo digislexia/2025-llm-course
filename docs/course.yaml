@@ -1,0 +1,248 @@
+course:
+  title: "AI Engineer (LLM + OpenRouter): 24 недели"
+  language: ru
+  output_structure:
+    - "Урок: Краткая теория → Практика по шагам"
+    - "Домашняя работа: Краткая теория → Практика + критерии приёмки"
+    - "Дополнительные материалы: ссылки, ключевые слова, задания для углубления"
+
+  weeks:
+    - week: 1
+      title: "Введение в LLM и OpenRouter"
+      lesson:
+        theory: ["Что такое LLM", "OpenRouter: ключи/лимиты/модели", "Токены и latency", "Ошибки/ретраи/таймауты"]
+        practice: ["chat_cli.py: первый запрос к модели", "Подсчёт токенов и времени", "Логирование и обработка ошибок"]
+      homework:
+        theory: ["Документация OpenRouter (модели/лимиты)", "Сравнение моделей по стилю/качеству"]
+        practice: ["CLI-бот с логированием и отчётом по токенам", "Markdown-таблица сравнения 2–3 моделей"]
+      extras: ["https://openrouter.ai/docs", "Ключевые: LLM, tokens, latency, retries"]
+
+    - week: 2
+      title: "Параметры генерации и роли промпта"
+      lesson:
+        theory: ["Роли: system/user/assistant", "temperature/top_p/top_k", "stop tokens", "детерминизм vs креативность"]
+        practice: ["Матрица параметров → качество и стиль", "10 промптов: резюме, парсинг, классификация, диалог"]
+      homework:
+        theory: ["Sampling methods (разные стратегии)", "Влияние stop-токенов"]
+        practice: ["Подобрать параметры под 3 задачи, обосновать выбор", "Оформить результаты в README"]
+      extras: ["HF sampling docs", "Ключевые: temperature, top_p, top_k, stop"]
+
+    - week: 3
+      title: "Шаблоны рассуждений (CoT / без tools)"
+      lesson:
+        theory: ["Chain-of-Thought, self-consistency", "role prompting", "делиберации / варианты шага за шагом"]
+        practice: ["Набор задач на рассуждение", "Формирование «golden prompts» и критериев оценки"]
+      homework:
+        theory: ["Few-shot vs zero-shot для логики", "Пределы CoT"]
+        practice: ["Сравнить CoT с baseline на 5 задачах", "Отчёт о разнице и стоимости"]
+      extras: ["arXiv: Chain-of-Thought", "Ключевые: CoT, self-consistency, prompts"]
+
+    - week: 4
+      title: "Контекст и сжатие"
+      lesson:
+        theory: ["Контекстное окно и ограничения", "Chunking: recursive/sentence", "Map-Reduce суммаризация", "Якорные факты"]
+        practice: ["Многостраничный текст → чанки → суммаризация → оглавление", "Сравнение стратегий chunking"]
+      homework:
+        theory: ["Tokenization (BPE/WordPiece) в общих чертах"]
+        practice: ["Реализовать свой chunker и сравнить с recursive", "Оценить влияние размера чанка"]
+      extras: ["LLMLingua", "Ключевые: chunking, map-reduce, context window"]
+
+    - week: 5
+      title: "Эмбеддинги (e5/bge/sbert)"
+      lesson:
+        theory: ["Косинус/дот-product", "L2-нормализация", "Кэш эмбеддингов", "Языковые нюансы (ru/en)"]
+        practice: ["embed.py: батч-эмбеддинг PDF/MD/HTML", "Сравнение e5 vs bge на близости/релевантности"]
+      homework:
+        theory: ["Обзор семейств эмбеддингов", "Когда нормализовать и зачем"]
+        practice: ["Визуализация (пары близких/далёких)", "Анализ ошибок и обновление препроцессинга"]
+      extras: ["Hugging Face models", "Ключевые: embeddings, cosine, normalization"]
+
+    - week: 6
+      title: "Векторная БД: Qdrant (инжест и поиск)"
+      lesson:
+        theory: ["Коллекции/размерность/метрика", "HNSW: m, ef_construct/ef_search", "Payload/фильтры", "Quantization"]
+        practice: ["Docker+Qdrant", "ingest.py: semantic chunking→embed→upsert", "search.py: top-k + фильтры по payload"]
+      homework:
+        theory: ["Payload indexing", "Влияние ef_search и квантизации"]
+        practice: ["Нагрузочный тест: размер индекса, latency, память", "Протокол эксперимента"]
+      extras: ["https://qdrant.tech/documentation/", "Ключевые: HNSW, payload, filters, quantization"]
+
+    - week: 7
+      title: "RAG v1: retrieve → generate"
+      lesson:
+        theory: ["Top-k и score", "Grounding и обязательные цитаты", "JSON-схема ответа", "Контроль окна контекста"]
+        practice: ["FastAPI `/ask`", "Retrieve из Qdrant → компрессия → генерация → цитаты", "Ответ «не знаю», если контекста нет"]
+      homework:
+        theory: ["Паттерны RAG и компрессии контекста"]
+        practice: ["Сравнить k=3/5/10; отчёт метрик (hit@k/latency)", "Тесты на пустой/шумный контекст"]
+      extras: ["HF RAG tutorial", "Ключевые: citations, grounding, JSON schema"]
+
+    - week: 8
+      title: "RAG v2: качество и надёжность"
+      lesson:
+        theory: ["Multi-query и HyDE", "Reranking (bge-reranker CPU)", "Hybrid search (dense+keyword)", "MMR", "Answerability/анти-галлюцинации"]
+        practice: ["Мультизапросы + merge + rerank", "Hybrid dense+keyword", "Answerability check"]
+      homework:
+        theory: ["RAGAS (faithfulness/relevance)"]
+        practice: ["A/B: v1 vs v2 (hit@k, latency, cost)", "Регрессионные тесты промптов"]
+      extras: ["RAGAS docs", "Ключевые: rerank, HyDE, hybrid, MMR"]
+
+    - week: 9
+      title: "Chains + Structured Output"
+      lesson:
+        theory: ["PromptTemplate/Chains", "JSONSchema/Pydantic", "json-repair/ретраи", "Строгая валидация"]
+        practice: ["Конвертер неструктурного текста → валидный JSON по схеме", "Обработка ошибок/ретраев"]
+      homework:
+        theory: ["Стратегии валидации/ретраев"]
+        practice: ["Негативные кейсы и фолбэки", "Отчёт об ошибках и их причинах"]
+      extras: ["LangChain docs", "Ключевые: structured output, validation"]
+
+    - week: 10
+      title: "Инструменты и вычисления"
+      lesson:
+        theory: ["Function-calling/tools", "HTTP-клиент, таймауты, backoff", "Sandbox exec (безопасно)"]
+        practice: ["Агент-калькулятор", "Агент-fetcher (GET) + политика остановки/таймауты"]
+      homework:
+        theory: ["Политики безопасности для tools"]
+        practice: ["Тесты таймаутов/ошибок", "Журнал шагов и причины остановки"]
+      extras: ["LangChain Tools", "Ключевые: tools, safety, timeouts"]
+
+    - week: 11
+      title: "ReAct-агент"
+      lesson:
+        theory: ["Петля reason→act→observe", "Выбор инструмента", "Loop-guard/circuit-breaker"]
+        practice: ["Поисковый агент с логами шагов и ссылками на источники", "Стоп-условия и защита от циклов"]
+      homework:
+        theory: ["Failure modes ReAct"]
+        practice: ["A/B настройки остановок", "Сценарии с ошибками инструментов"]
+      extras: ["ReAct paper", "Ключевые: action loop, guard"]
+
+    - week: 12
+      title: "LangGraph: граф состояний и сериализация"
+      lesson:
+        theory: ["Workflow/ветвления/подграфы", "Чекпойнты/сериализация/replay", "Регресс-сценарии"]
+        practice: ["Чат-бот: intent→retrieve→verify→answer", "Сериализация стейта и воспроизведение"]
+      homework:
+        theory: ["Подходы к durable state"]
+        practice: ["Набор сценариев для replay-тестов", "Проверка устойчивости к ошибкам"]
+      extras: ["LangGraph docs", "Ключевые: state machine, replay"]
+
+    - week: 13
+      title: "Tree of Thoughts / планирование"
+      lesson:
+        theory: ["ToT/beam search", "Score-функции/эвристики/LLM-оценка", "Стоимость (latency/tokens)"]
+        practice: ["Решатель задач: greedy vs ToT", "Замер стоимости и качества"]
+      homework:
+        theory: ["Правила pruning и выбор бима"]
+        practice: ["Отчёт: компромиссы скорость↔качество"]
+      extras: ["ToT paper", "Ключевые: beam, pruning, scoring"]
+
+    - week: 14
+      title: "Multi-agent (роли и протокол)"
+      lesson:
+        theory: ["Planner/Worker/Critic", "Протокол сообщений и схемы", "Синхрон/параллельность, эскалация"]
+        practice: ["Команда для написания статьи с факт-чеком", "Контракты сообщений (валидация)"]
+      homework:
+        theory: ["Конфликт-резолв и эскалация"]
+        practice: ["Тесты протокола: некорректные/неполные сообщения"]
+      extras: ["AutoGen/LangGraph examples", "Ключевые: roles, protocol, escalation"]
+
+    - week: 15
+      title: "Память и долгосрочный контекст"
+      lesson:
+        theory: ["Кратк./долгоср. память", "Векторная память (Qdrant)", "TTL/слияние резюме", "user-scoped память"]
+        practice: ["Восстановление сессий из памяти", "Компрессия резюме при росте истории"]
+      homework:
+        theory: ["Стратегии компрессии памяти"]
+        practice: ["A/B разные схемы памяти на одинаковых задачах"]
+      extras: ["Memory patterns", "Ключевые: TTL, resume, scope"]
+
+    - week: 16
+      title: "Специализированные ассистенты"
+      lesson:
+        theory: ["Researcher/Writer/Coder", "Политики источников (whitelist)", "Форматы Markdown/JSON/CSV"]
+        practice: ["Микросистема researcher→writer с обязательными цитатами и проверкой ссылок"]
+      homework:
+        theory: ["Structured diff и объяснение правок"]
+        practice: ["Валидация ссылок/источников, отчёт о найденных ошибках"]
+      extras: ["Citation tooling", "Ключевые: policy, citations, diff"]
+
+    - week: 17
+      title: "API-слой (FastAPI/SSE)"
+      lesson:
+        theory: ["Pydantic-схемы", "REST/SSE потоковая выдача", "Rate limit/idempotency"]
+        practice: ["Обёртка агента в REST/SSE", "API-key auth и базовые лимиты"]
+      homework:
+        theory: ["Подходы к стримингу ответов"]
+        practice: ["Per-user rate limit, негативные тесты"]
+      extras: ["FastAPI docs", "Ключевые: SSE, idempotency, limits"]
+
+    - week: 18
+      title: "Контейнеризация (Docker/Compose)"
+      lesson:
+        theory: ["Multi-stage/slim образы", "Healthcheck", "ENV/секрет-менеджмент"]
+        practice: ["Dockerfile + docker-compose: API + Qdrant + Redis", "Профили dev/prod"]
+      homework:
+        theory: ["Graceful shutdown"]
+        practice: ["Оптимизация размеров образов", "Сценарии перезапуска и восстановления"]
+      extras: ["Docker docs", "Ключевые: compose, healthcheck, secrets"]
+
+    - week: 19
+      title: "Деплой (Railway/Render/VPS)"
+      lesson:
+        theory: ["Reverse proxy (Caddy/Nginx)", "TLS/auto-renew", "Секреты и переменные окружения"]
+        practice: ["Деплой сервиса", "Миграции/бэкапы индекса Qdrant"]
+      homework:
+        theory: ["SOPS/age для секретов"]
+        practice: ["Скрипты релиза/rollback", "Проверка после релиза (smoke tests)"]
+      extras: ["Railway/Render docs", "Ключевые: TLS, proxy, secrets"]
+
+    - week: 20
+      title: "Наблюдаемость/качество/стоимость"
+      lesson:
+        theory: ["Структурные логи", "Метрики: latency/tokens/cost/hit@k", "Semantic cache/квоты/бюджеты"]
+        practice: ["Дешборд + nightly RAG eval", "Алерты на деградации"]
+      homework:
+        theory: ["Пороговые значения и SLO"]
+        practice: ["Сценарии деградаций и реакции", "Отчёт по бюджету токенов"]
+      extras: ["Observability guides", "Ключевые: SLO, budgets, caching"]
+
+    - week: 21
+      title: "Итоговый проект: учебный ассистент"
+      lesson:
+        theory: ["RAG для курса", "Объяснения шагов решений", "Генерация тестов/вариантов"]
+        practice: ["MVP: объясни тему + 5 задач + разбор", "Контроль уверенности/«не знаю»"]
+      homework:
+        theory: ["Метрики качества объяснений"]
+        practice: ["Улучшение промптов и контекста", "Мини-исследование по ошибкам"]
+      extras: ["Образцы учебных датасетов", "Ключевые: pedagogy, explanations"]
+
+    - week: 22
+      title: "Итоговый проект: авто-аналитик"
+      lesson:
+        theory: ["Подключение публичных API", "Нормализация данных", "Отчёты Markdown/PDF"]
+        practice: ["Сбор данных → отчёт → слайды", "Версионирование отчётов"]
+      homework:
+        theory: ["Qdrant как архив фактов (payload по периоду/источнику)"]
+        practice: ["Фильтры периода/источника, повторяемость отчёта"]
+      extras: ["Public APIs", "Ключевые: reporting, reproducibility"]
+
+    - week: 23
+      title: "Итоговый проект: редактор текста"
+      lesson:
+        theory: ["Инструкции/стили", "JSON-правки с объяснениями", "Классификация правок: орфография/стиль/факты"]
+        practice: ["Частичное применение правок", "Журнал изменений и причин"]
+      homework:
+        theory: ["Structured diff подходы"]
+        practice: ["Оценка качества правок и объяснений", "Чек-лист качества"]
+      extras: ["Style guides", "Ключевые: diff, reasoning, edits"]
+
+    - week: 24
+      title: "Итоговый проект: мультиагентный исследователь"
+      lesson:
+        theory: ["Planner→Researcher→Critic→Writer", "Версии/артефакты и чек-листы качества", "Golden set для релиза"]
+        practice: ["Черновик → источники → финал с цитатами", "Полный прогон пайплайна и отчёт"]
+      homework:
+        theory: ["Playbook качества, критерии «готово к релизу»"]
+        practice: ["Финальная защита проекта: демо, метрики, выводы"]
+      extras: ["Multi-agent repos", "Ключевые: playbook, golden set, release"]
